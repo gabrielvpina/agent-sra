@@ -32,17 +32,7 @@ Finding reusable public datasets on NCBI/SRA is slow and noisy — for both huma
 Requires **Python ≥ 3.11**.
 
 ```bash
-git clone <repository-url>
-cd agent-sra
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
-```
-
-For development (tests, linting, type checking):
-
-```bash
-pip install -e ".[dev]"
+pip install agent-sra
 ```
 
 ### Environment variables
