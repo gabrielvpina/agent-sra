@@ -33,3 +33,8 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Figure generation sources and intermediate exports
+figures/
+*_qa_grayscale.png
+*_qa_deuteranopia.png

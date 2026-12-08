@@ -4,6 +4,8 @@ An **agent-first, domain-agnostic CLI** for searching, organizing, and inspectin
 
 Built primarily for **AI agents** (Claude Code, Codex, Antigravity, Gemini CLI, etc.), while staying fast and readable for researchers in the terminal.
 
+![agent-sra workflow](docs/images/workflow.png)
+
 ---
 
 ## Why `agent-sra`?
