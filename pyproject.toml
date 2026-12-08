@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-sra"
+version = "0.1.0"
+description = "Agent-first, domain-agnostic CLI for exploring NCBI BioProject, BioSample, and SRA metadata."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "httpx>=0.27",
+    "lxml>=5.2",
+    "pydantic>=2.7",
+    "rich>=13.7",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.10",
+    "pytest>=8.2",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+agent-sra = "agent_sra.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_sra"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"docs/AGENT_GUIDE.md" = "agent_sra/AGENT_GUIDE.md"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+files = ["src/agent_sra/core", "src/agent_sra/render"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
